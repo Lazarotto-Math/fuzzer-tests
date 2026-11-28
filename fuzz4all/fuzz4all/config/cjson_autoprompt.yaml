@@ -1,0 +1,33 @@
+fuzzing:
+  output_folder: "outputs/cjson_piloto"
+  num: 30
+  total_time: 1800
+  log_level: 3
+  use_hand_written_prompt: False
+  no_input_prompt: False
+  prompt_strategy: 2
+  evaluate: False
+  resume: False
+  overwrite: False
+  otf: False
+  target_name: "scripts/run_cjson.sh"
+
+target:
+  language: c
+  path_documentation: config/documentation/c/cjson.md
+  path_example_code: null
+  trigger_to_generate_input: "/* Please create a very short C program using the cJSON library */"
+  input_hint: "/* Please create a very short C program using the cJSON library */"
+  path_hand_written_prompt: null
+  target_string: "cJSON C library"
+  target_name: "scripts/run_cjson.sh"
+
+llm:
+  temperature: 1.0
+  batch_size: 5
+  model_name: "gemini/gemini-3.5-flash-lite"
+  device: "cpu"
+  max_length: 1024
+  eos:
+    - "/* Please create"
+    - "// Please create"

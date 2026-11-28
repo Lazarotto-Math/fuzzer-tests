@@ -1,0 +1,28 @@
+cat <<'EOF' > .gitignore
+# Compilados e temporarios
+*.o
+*.so
+*.out
+*.gcda
+*.gcno
+*.gcov
+*.profraw
+*.profdata
+/tmp/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Outputs e corpus de fuzzing
+outputs/
+corpus/
+crashes/
+*.log
+
+# Chaves e variaveis de ambiente
+.env
+*.env
+*secret*
+*key*
+EOF
