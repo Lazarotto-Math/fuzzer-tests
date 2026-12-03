@@ -1,4 +1,3 @@
-cat <<'EOF' > .gitignore
 # Compilados e temporarios
 *.o
 *.so
@@ -13,6 +12,8 @@ __pycache__/
 *.pyc
 *.pyo
 .pytest_cache/
+cJSON/cjson_libfuzzer
+cJSON/cjson_libfuzzer_cov
 
 # Outputs e corpus de fuzzing
 outputs/
@@ -25,4 +26,3 @@ crashes/
 *.env
 *secret*
 *key*
-EOF

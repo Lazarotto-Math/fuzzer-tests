@@ -74,6 +74,7 @@ docs/_build/
 # PyBuilder
 .pybuilder/
 target/
+!Fuzz4All/target/
 
 # Jupyter Notebook
 .ipynb_checkpoints
