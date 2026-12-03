@@ -103,7 +103,7 @@ docker run --rm -e GEMINI_API_KEY -e PYTHONPATH=. \
     --config config/cjson_autoprompt.yaml main_with_config \
     --folder outputs/cjson_run \
     --batch_size 5 \
-    --model_name gemini/gemini-2.5-flash-lite \
+    --model_name gemini/gemini-3.5-flash-lite \
     --target "$PWD/scripts/run_cjson.sh"'
 ```
 
@@ -117,7 +117,7 @@ docker run --rm -e GEMINI_API_KEY -e PYTHONPATH=. `
     --config config/cjson_autoprompt.yaml main_with_config \
     --folder outputs/cjson_run \
     --batch_size 5 \
-    --model_name gemini/gemini-2.5-flash-lite \
+    --model_name gemini/gemini-3.5-flash-lite \
     --target "$PWD/scripts/run_cjson.sh"'
 ```
 

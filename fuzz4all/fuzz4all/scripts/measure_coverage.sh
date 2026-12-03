@@ -16,12 +16,12 @@ fi
 LIBFUZZER_PROFDATA="${LIBFUZZER_PROFDATA:-$CJSON_DIR/libfuzzer.profdata}"
 
 WORK_DIR="${WORK_DIR:-/tmp/cjson_cov_eval}"
-PROF_DIR="$WORK_DIR/profraw"
+PROF_DIR="/tmp/cjson_cov_profraw_$$"
 HTML_FUZZ4ALL="$WORK_DIR/html_fuzz4all"
 HTML_LIBFUZZER="$WORK_DIR/html_libfuzzer"
 
-rm -rf "$WORK_DIR"
-mkdir -p "$PROF_DIR"
+rm -rf "$WORK_DIR" "$PROF_DIR"
+mkdir -p "$WORK_DIR" "$PROF_DIR"
 
 HAS_FUZZ4ALL=0
 if [ -d "$FUZZ4ALL_OUT" ] && compgen -G "$FUZZ4ALL_OUT/*.fuzz" >/dev/null; then
@@ -54,10 +54,10 @@ if [ "$HAS_FUZZ4ALL" -eq 1 ]; then
     BIN="$WORK_DIR/bin_$BASENAME"
 
     # -x c forca o clang a tratar a extensao .fuzz como codigo C
+    # Apenas libcjson_cov.so e instrumentada para evitar conflito de escrita no .profraw
     clang -g -O1 -x c "$f" \
       -I"$CJSON_DIR" -L"$WORK_DIR" -lcjson_cov \
       -Wl,-rpath,"$WORK_DIR" \
-      -fprofile-instr-generate -fcoverage-mapping \
       -o "$BIN" -lm 2>/dev/null
 
     if [ $? -ne 0 ]; then

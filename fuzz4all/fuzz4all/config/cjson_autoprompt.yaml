@@ -1,6 +1,6 @@
 fuzzing:
-  output_folder: "outputs/cjson_piloto"
-  num: 30
+  output_folder: "outputs/cjson_official"
+  num: 60
   total_time: 1800
   log_level: 3
   use_hand_written_prompt: False
